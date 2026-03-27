@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -7,8 +5,6 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../main.dart';
-import '../services/auth_service.dart';
-import '../services/meal_service.dart';
 import '../theme/app_theme.dart';
 import 'login_screen.dart';
 
@@ -532,24 +528,9 @@ class _ParticipantDashboardScreenState
     required double latitude,
     required double longitude,
   }) async {
-    final Uri uri;
-
-    if (Platform.isIOS) {
-      // Try native Google Maps app first on iOS
-      final nativeUri = Uri.parse(
-        'comgooglemaps://?q=$latitude,$longitude',
-      );
-      final webUri = Uri.parse(
-        'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude',
-      );
-      uri = await canLaunchUrl(nativeUri) ? nativeUri : webUri;
-    } else {
-      // Android — web URL works for both browser and app
-      uri = Uri.parse(
-        'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude',
-      );
-    }
-
+    final uri = Uri.parse(
+      'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude',
+    );
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 

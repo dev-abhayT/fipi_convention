@@ -1,8 +1,7 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fipi_convention/screens/participant_dashboard_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
 
 import '../main.dart';
 import '../services/auth_service.dart';
@@ -20,7 +19,6 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  String _selectedRole = 'participant';
   bool _obscurePassword = true;
   bool _isLoading = false;
 
@@ -60,12 +58,11 @@ class _LoginScreenState extends State<LoginScreen> {
         return;
       }
 
-      // ✅ Navigate directly — don't wait for StreamBuilder
-      if (currentUserRole == 'organizer') {
+      if (!kIsWeb && currentUserRole == 'organizer') {
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(builder: (_) => const OrganizerEventSelectorScreen()),
         );
-      } else if (currentUserRole == 'participant') {
+      } else {
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(builder: (_) => const ParticipantDashboardScreen()),
         );
