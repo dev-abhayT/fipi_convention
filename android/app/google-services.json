@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "417853006112",
+    "project_id": "fipi-convention",
+    "storage_bucket": "fipi-convention.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:417853006112:android:9229596d6093b922f4f745",
+        "android_client_info": {
+          "package_name": "com.example.fipi_convention"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAbyjlyLzGViWVEY8yS1f2UTTRFpZyL5vA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
